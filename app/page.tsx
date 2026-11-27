@@ -1,62 +1,18 @@
-import Image from "next/image";
 import { ThemeToggle } from "./components/ThemeToggle";
 
 export default function Home() {
-
   const clients = [
-    {
-      name: "ASML",
-      year: "2024-2026",
-      logo: "/clients/asml.jpeg"
-    },
-    {
-      name: "OnlyOnce",
-      year: "2024-2025",
-      logo: "/clients/onlyonce.png"
-    },
-    {
-      name: "BKR",
-      year: "2022-2023",
-      logo: "/clients/bkr.webp"
-    },
-    {
-      name: "RoyalFloraHolland",
-      year: "2020-2022",
-      logo: "/clients/royalfloraholland.jpeg"
-    },
-    {
-      name: "Itonomy",
-      year: "2019-2020",
-      logo: "/clients/itonomy.jpeg"
-    },
+    { name: "ASML", year: "2024 - 2026", logo: "clients/asml.jpeg" },
+    { name: "OnlyOnce", year: "2024 - 2025", logo: "clients/onlyonce.png" },
+    { name: "BKR", year: "2022 - 2023", logo: "clients/bkr.webp" },
+    { name: "RoyalFloraHolland", year: "2020 - 2022", logo: "clients/royalfloraholland.jpeg" },
   ];
 
   const certifications = [
-    {
-      name: "Professional Scrum Master I",
-      image: "/certifications/psm1.png",
-      usage: "Id: 1084535",
-    },
-    {
-      name: "Microsoft Certified: Azure Developer Associate",
-      image: "/certifications/microsoft-certified-associate-badge.svg",
-      usage: "Id: A5A5CF7F70FFD263",
-    },
-    {
-      name: "AWS Cloud Practitioner",
-      image: "/certifications/aws-certified-cloud-practitioner.png",
-      usage: "Id: YMSR0XN19JE11G9R",
-    },
-    {
-      name: "Angular Certified Developer",
-      image: "/certifications/angular.png",
-      usage: "Id: 4J1051E",
-    },
-    {
-      name: "Github Foundations",
-      image: "/certifications/github-foundation.png",
-      usage: "Credly id: 6f00bb83-2ea6-4025-bbb3-ea561fb87921",
-    },
+    "Professional Scrum Master I",
+    "Microsoft Certified: Azure Developer Associate",
+    "AWS Cloud Practitioner",
+    "Github Foundations",
   ];
 
   const tools = [
@@ -72,213 +28,117 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-[var(--ink)]">
-      <div className="mx-auto max-w-2xl px-6 py-8">
-
-        {/* Top bar */}
-        <div className="mb-2 flex items-center justify-end gap-3 animate-fade-in">
-          <nav className="flex items-center gap-3">
-            <a
-              href="https://github.com/quintenps"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-mono text-slate-600 transition-all duration-200 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
-              aria-label="GitHub"
-            >
-              GitHub
+    <div className="site-shell">
+      <main>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-heading">
+            <h1 id="hero-title">Quinten Peels</h1>
+            <ThemeToggle />
+          </div>
+          <p className="hero-description">
+            Platform engineer with a background in software development. I like{" "}
+            <em>automating infrastructure</em> and making life easier for developers.
+          </p>
+          <div className="social-links">
+            <a href="https://linkedin.com/in/quintenpeels" target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
             </a>
-            <a
-              href="https://linkedin.com/in/quintenpeels"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-mono text-slate-600 transition-all duration-200 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
-              aria-label="LinkedIn"
-            >
-              LinkedIn
+            <a href="https://github.com/quintenps" target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
             </a>
-          </nav>
-          <ThemeToggle />
-        </div>
-
-        {/* Hero Section */}
-        <section className="py-8 animate-fade-in">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-slate-200 dark:border-slate-800">
-              <Image
-                src="/quinten.jpg"
-                alt="Quinten Peels"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div>
-              <h1 className="mb-1 text-2xl font-bold leading-tight tracking-tight font-mono">
-                <span className="text-[var(--accent)]">
-                  Quinten Peels
-                </span>
-              </h1>
-              <p className="text-base font-medium leading-relaxed text-slate-600 dark:text-slate-400">
-                DevOps Engineer specializing in building scalable cloud infrastructure,
-                automating deployments, and optimizing CI/CD pipelines.
-              </p>
-            </div>
           </div>
         </section>
 
-        {/* About Section */}
-        <section id="about" className="border-t border-slate-200 dark:border-slate-800 py-9 animate-fade-in-up animation-delay-100">
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500 font-mono">
+        <section className="content-section" id="about">
+          <h2>
+            <svg className="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
             About
           </h2>
-          <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-[var(--muted)]">
-            I&apos;m a DevOps Engineer with {new Date().getFullYear() - 2019}+ years of experience, bringing a unique full-stack development background that bridges the gap between software engineering and operations. My expertise spans .NET, React, and AWS, with a current focus on GitOps (IaC), Kubernetes, CI/CD pipelines, and Python automation.
-          </p>
-          <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-[var(--muted)]">
-            My development background means I actually understand what devs need from their infrastructure. I build automation and deployment workflows that make teams&apos; lives easier, not harder.
-          </p>
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-[var(--muted)]">
-            Outside of work, I&apos;m usually checking out new tech on Hacker News, Gaming, Cooking (Eating), Powerlifting, or enjoy driving (or cleaning!) my Seat Leon.
-          </p>
-        </section>
-
-        {/* Clients Section */}
-        <section id="work" className="border-t border-slate-200 dark:border-slate-800 py-9 animate-fade-in-up animation-delay-200">
-          <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500 font-mono">
-            Experience
-          </h2>
-          <div className="space-y-4">
-            {/* NS Card - Current */}
-            <div className="group flex items-center gap-3 border-l-2 pl-3 transition-all duration-200 animate-fade-in-up rounded-r-md border-emerald-500 dark:border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-white dark:bg-slate-900 shadow-sm border-emerald-200 dark:border-emerald-800 shadow-emerald-100 dark:shadow-emerald-950">
-                <Image
-                  src="/clients/ns.jpg"
-                  alt="NS logo"
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 object-contain"
-                />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-base font-semibold text-[var(--ink)]">NS</h3>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-emerald-600 dark:text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-                      current
-                    </span>
-                  </div>
-                  <span className="text-xs text-slate-500 ml-3 shrink-0 font-mono">2026-now</span>
-                </div>
-              </div>
-            </div>
-            {clients.map((client, index) => {
-              const isActive = client.year.includes("Present");
-              return (
-                <div
-                  key={index}
-                  className={`group flex items-center gap-3 border-l-2 pl-3 transition-all duration-200 animate-fade-in-up rounded-r-md
-                    ${isActive
-                      ? "border-emerald-500 dark:border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30"
-                      : "border-slate-300 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-slate-100 dark:hover:bg-slate-900/60"
-                    }`}
-                  style={{ animationDelay: `${150 + index * 50}ms` }}
-                >
-                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-white dark:bg-slate-900 shadow-sm transition-all duration-200
-                    ${isActive
-                      ? "border-emerald-200 dark:border-emerald-800 shadow-emerald-100 dark:shadow-emerald-950"
-                      : "border-slate-200 dark:border-slate-800 group-hover:shadow-md"
-                    }`}>
-                    <Image
-                      src={client.logo}
-                      alt={`${client.name} logo`}
-                      width={24}
-                      height={24}
-                      className="h-6 w-6 object-contain"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-base font-semibold text-[var(--ink)]">{client.name}</h3>
-                        {isActive && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-emerald-600 dark:text-emerald-400">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-                            current
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-slate-500 ml-3 shrink-0 font-mono">{client.year}</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="about-copy">
+            <p>
+              I started my career as a software developer, but I was also responsible for deploying, monitoring and maintaining the software I built. That gave me an <em>end-to-end understanding</em> of the software lifecycle, from writing the first lines of code to running it in production.
+            </p>
+            <p>
+              I&apos;ve also experienced the entrepreneurial side of software development, having co-founded and helped run a software startup. It taught me to look beyond the code and understand <em>the bigger picture</em>: building products, making technical decisions and delivering value.
+            </p>
+            <p>
+              Today, I work in platform teams, helping developers build, deliver and run better software. We simplify deployments, build observability into applications and help teams meet standards for quality, security and reliability.
+            </p>
+            <p>
+              Outside of work, I&apos;m usually checking out new tech on Hacker News, gaming, cooking (or more accurately, eating), powerlifting, or enjoying a drive (or cleaning!) in my Seat Leon.
+            </p>
           </div>
         </section>
 
-        {/* Certifications Section */}
-        <section id="certifications" className="border-t border-slate-200 dark:border-slate-800 py-9 animate-fade-in-up animation-delay-600">
-          <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500 font-mono">
-            Certifications
+        <section className="content-section" id="work">
+          <h2>
+            <svg className="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="7" width="18" height="14" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
+            </svg>
+            Experience
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {certifications.map((cert, index) => (
-              <div
-                key={index}
-                className="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.02] hover:border-slate-300 dark:hover:border-slate-700 animate-fade-in-up"
-                style={{ animationDelay: `${350 + index * 30}ms` }}
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1">
-                  <Image
-                    src={cert.image}
-                    alt={cert.name}
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 object-contain"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-xs font-semibold text-[var(--ink)] truncate">
-                    {cert.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-500 font-mono mt-0.5">
-                    {cert.usage}
-                  </p>
-                </div>
+          <div className="experience-list">
+            <div className="experience-item">
+              <img src={`${import.meta.env.BASE_URL}clients/ns.jpg`} alt="NS logo" width={24} height={24} />
+              <h3>NS</h3>
+              <span className="current">current</span>
+              <span className="experience-year">2026 - now</span>
+            </div>
+            {clients.map((client) => (
+              <div className="experience-item" key={client.name}>
+                <img src={`${import.meta.env.BASE_URL}${client.logo}`} alt={`${client.name} logo`} width={24} height={24} />
+                <h3>{client.name}</h3>
+                {client.year.includes("Present") && <span className="current">current</span>}
+                <span className="experience-year">{client.year}</span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Tools Section */}
-        <section id="tools" className="border-t border-slate-200 dark:border-slate-800 py-9 animate-fade-in-up animation-delay-800">
-          <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500 font-mono">
-            Tools & Technologies
+        <section className="content-section" id="certifications">
+          <h2>
+            <svg className="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="8" r="5" />
+              <path d="m8.5 12-1 9 4.5-3 4.5 3-1-9" />
+            </svg>
+            Certifications
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {tools.map((tool, index) => (
-              <div
-                key={index}
-                className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.02] hover:border-slate-300 dark:hover:border-slate-700 animate-fade-in-up"
-                style={{ animationDelay: `${450 + index * 30}ms` }}
-              >
-                <h3 className="mb-2 text-xs font-semibold text-[var(--ink)] font-mono">{tool.category}</h3>
-                <ul className="space-y-0.5">
-                  {tool.items.map((item, itemIndex) => (
-                    <li key={itemIndex} className="text-xs text-slate-600 dark:text-slate-400 font-mono">
-                      {item}
-                    </li>
-                  ))}
+          <ul className="certification-list">
+            {certifications.map((certification) => (
+              <li className="certification-name" key={certification}>
+                {certification}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="content-section" id="tools">
+          <h2>
+            <svg className="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="m7 9 3 3-3 3M12 15h5" />
+            </svg>
+            Tools &amp; Technologies
+          </h2>
+          <div className="tools-grid">
+            {tools.map((tool) => (
+              <div className="tool-card" key={tool.category}>
+                <h3>{tool.category}</h3>
+                <ul>
+                  {tool.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
             ))}
           </div>
         </section>
-
-        {/* Footer */}
-        <footer className="py-6 animate-fade-in animation-delay-1200" />
-      </div>
+      </main>
+      <footer className="site-footer">
+        <span>Based in the Netherlands 🇳🇱</span>
+      </footer>
     </div>
   );
 }
