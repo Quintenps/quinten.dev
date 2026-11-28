@@ -115,14 +115,31 @@ a:focus-visible, button:focus-visible {
   flex-wrap: wrap;
   gap: 24px;
   margin-top: 20px;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
 }
 
 .social-links a {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  text-decoration-color: var(--line);
+}
+
+.social-links a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.social-links svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
 }
 
 .theme-toggle {
@@ -343,14 +360,6 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .theme-toggle-thumb {
     transition: transform 150ms ease;
-  }
-
-  .social-links a span {
-    transition: transform 150ms ease;
-  }
-
-  .social-links a:hover span {
-    transform: translate(2px, -2px);
   }
 }
 

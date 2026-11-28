@@ -41,10 +41,16 @@ export default function Home() {
           </p>
           <div className="social-links">
             <a href="https://linkedin.com/in/quintenpeels" target="_blank" rel="noopener noreferrer">
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M6 3H3v10h10v-3M8 3h5v5M13 3 7 9" />
+              </svg>
             </a>
             <a href="https://github.com/quintenps" target="_blank" rel="noopener noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
+              GitHub
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M6 3H3v10h10v-3M8 3h5v5M13 3 7 9" />
+              </svg>
             </a>
           </div>
         </section>
