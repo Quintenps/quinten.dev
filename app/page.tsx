@@ -1,4 +1,41 @@
+import { useState, type ReactNode } from "react";
 import { ThemeToggle } from "./components/ThemeToggle";
+
+function SectionDetails({
+  id,
+  title,
+  summary,
+  children,
+}: {
+  id: string;
+  title: string;
+  summary: ReactNode;
+  children: ReactNode;
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <>
+      {!expanded && <p className="section-summary">{summary}</p>}
+      <div id={id} hidden={!expanded}>
+        {children}
+      </div>
+      <button
+        className="section-toggle"
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={id}
+        aria-label={`${expanded ? "Read less" : "Read more"} about ${title}`}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? "Read less" : "Read more"}
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d={expanded ? "m4 10 4-4 4 4" : "m4 6 4 4 4-4"} />
+        </svg>
+      </button>
+    </>
+  );
+}
 
 export default function Home() {
   const clients = [
@@ -63,20 +100,26 @@ export default function Home() {
             </svg>
             About
           </h2>
-          <div className="about-copy">
-            <p>
-              I started my career as a software developer, but I was also responsible for deploying, monitoring and maintaining the software I built. That gave me an <em>end-to-end understanding</em> of the software lifecycle, from writing the first lines of code to running it in production.
-            </p>
-            <p>
-              I&apos;ve also experienced the entrepreneurial side of software development, having co-founded and helped run a software startup. It taught me to look beyond the code and understand <em>the bigger picture</em>: building products, making technical decisions and delivering value.
-            </p>
-            <p>
-              Today, I work in platform teams, helping developers build, deliver and run better software. We simplify deployments, build observability into applications and help teams meet standards for quality, security and reliability.
-            </p>
-            <p>
-              Outside of work, I&apos;m usually checking out new tech on Hacker News, gaming, cooking (or more accurately, eating), powerlifting, or enjoying a drive (or cleaning!) in my Seat Leon.
-            </p>
-          </div>
+          <SectionDetails
+            id="about-details"
+            title="About"
+            summary={<>Platform engineer and former software developer, focused on the <em>end-to-end</em> software lifecycle and helping teams deliver better software.</>}
+          >
+            <div className="about-copy">
+              <p>
+                I started my career as a software developer, but I was also responsible for deploying, monitoring and maintaining the software I built. That gave me an <em>end-to-end understanding</em> of the software lifecycle, from writing the first lines of code to running it in production.
+              </p>
+              <p>
+                I&apos;ve also experienced the entrepreneurial side of software development, having co-founded and helped run a software startup. It taught me to look beyond the code and understand <em>the bigger picture</em>: building products, making technical decisions and delivering value.
+              </p>
+              <p>
+                Today, I work in platform teams, helping developers build, deliver and run better software. We simplify deployments, build observability into applications and help teams meet standards for quality, security and reliability.
+              </p>
+              <p>
+                Outside of work, I&apos;m usually checking out new tech on Hacker News, gaming, cooking (or more accurately, eating), powerlifting, or enjoying a drive (or cleaning!) in my Seat Leon.
+              </p>
+            </div>
+          </SectionDetails>
         </section>
 
         <section className="content-section" id="work">
@@ -87,22 +130,28 @@ export default function Home() {
             </svg>
             Experience
           </h2>
-          <div className="experience-list">
-            <div className="experience-item">
-              <img src={`${import.meta.env.BASE_URL}clients/ns.jpg`} alt="NS logo" width={24} height={24} />
-              <h3>NS</h3>
-              <span className="current">current</span>
-              <span className="experience-year">2026 - now</span>
-            </div>
-            {clients.map((client) => (
-              <div className="experience-item" key={client.name}>
-                <img src={`${import.meta.env.BASE_URL}${client.logo}`} alt={`${client.name} logo`} width={24} height={24} />
-                <h3>{client.name}</h3>
-                {client.year.includes("Present") && <span className="current">current</span>}
-                <span className="experience-year">{client.year}</span>
+          <SectionDetails
+            id="work-details"
+            title="Experience"
+            summary={<>Currently at <strong>NS</strong> (2026 - now), with previous experience at ASML, OnlyOnce, BKR and RoyalFloraHolland.</>}
+          >
+            <div className="experience-list">
+              <div className="experience-item">
+                <img src={`${import.meta.env.BASE_URL}clients/ns.jpg`} alt="NS logo" width={24} height={24} />
+                <h3>NS</h3>
+                <span className="current">current</span>
+                <span className="experience-year">2026 - now</span>
               </div>
-            ))}
-          </div>
+              {clients.map((client) => (
+                <div className="experience-item" key={client.name}>
+                  <img src={`${import.meta.env.BASE_URL}${client.logo}`} alt={`${client.name} logo`} width={24} height={24} />
+                  <h3>{client.name}</h3>
+                  {client.year.includes("Present") && <span className="current">current</span>}
+                  <span className="experience-year">{client.year}</span>
+                </div>
+              ))}
+            </div>
+          </SectionDetails>
         </section>
 
         <section className="content-section" id="certifications">
@@ -113,13 +162,19 @@ export default function Home() {
             </svg>
             Certifications
           </h2>
-          <ul className="certification-list">
-            {certifications.map((certification) => (
-              <li className="certification-name" key={certification}>
-                {certification}
-              </li>
-            ))}
-          </ul>
+          <SectionDetails
+            id="certifications-details"
+            title="Certifications"
+            summary={<>Certified in Scrum, Microsoft Azure, AWS and GitHub.</>}
+          >
+            <ul className="certification-list">
+              {certifications.map((certification) => (
+                <li className="certification-name" key={certification}>
+                  {certification}
+                </li>
+              ))}
+            </ul>
+          </SectionDetails>
         </section>
 
         <section className="content-section" id="tools">
@@ -130,16 +185,22 @@ export default function Home() {
             </svg>
             Tools &amp; Technologies
           </h2>
-          <div className="tools-grid">
-            {tools.map((tool) => (
-              <div className="tool-card" key={tool.category}>
-                <h3>{tool.category}</h3>
-                <ul>
-                  {tool.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <SectionDetails
+            id="tools-details"
+            title="Tools & Technologies"
+            summary={<>Cloud, infrastructure automation and development with AWS, Azure, Terraform, Kubernetes, Python and more.</>}
+          >
+            <div className="tools-grid">
+              {tools.map((tool) => (
+                <div className="tool-card" key={tool.category}>
+                  <h3>{tool.category}</h3>
+                  <ul>
+                    {tool.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </SectionDetails>
         </section>
       </main>
       <footer className="site-footer">

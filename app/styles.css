@@ -214,6 +214,39 @@ a:focus-visible, button:focus-visible {
   stroke-width: 1.6;
 }
 
+.section-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.section-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.section-toggle:hover {
+  color: var(--text);
+}
+
+.section-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
 .content-section::after {
   background: color-mix(in srgb, var(--line) 55%, transparent);
 }
