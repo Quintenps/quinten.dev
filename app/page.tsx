@@ -17,8 +17,10 @@ function SectionDetails({
   return (
     <>
       {!expanded && <p className="section-summary">{summary}</p>}
-      <div id={id} hidden={!expanded}>
-        {children}
+      <div id={id} className="section-reveal" data-open={expanded} aria-hidden={!expanded} inert={!expanded}>
+        <div className="section-reveal-content">
+          {children}
+        </div>
       </div>
       <button
         className="section-toggle"
@@ -39,10 +41,10 @@ function SectionDetails({
 
 export default function Home() {
   const clients = [
-    { name: "ASML", year: "2024 - 2026", logo: "clients/asml.jpeg" },
-    { name: "OnlyOnce", year: "2024 - 2025", logo: "clients/onlyonce.png" },
-    { name: "BKR", year: "2022 - 2023", logo: "clients/bkr.webp" },
-    { name: "RoyalFloraHolland", year: "2020 - 2022", logo: "clients/royalfloraholland.jpeg" },
+    { name: "ASML", year: "2024 - 2026", logo: "clients/asml.jpeg", description: "As a platform engineer, I automated software integration and qualification and supported teams with deployments and cluster issues. I worked with Bamboo, Kubernetes, DC/OS and JFrog Artifactory, including a migration from Sonatype Nexus." },
+    { name: "OnlyOnce", year: "2024 - 2025", logo: "clients/onlyonce.png", description: "As a co-founder, I developed microservices for a secure data-sharing startup and managed its AWS environment. I used .NET, Docker and GitHub Actions to build and deploy applications." },
+    { name: "BKR", year: "2022 - 2023", logo: "clients/bkr.webp", description: "As a software developer, I helped bring projects to production and worked on the KYC service gateway. I implemented access controls, reduced technical debt and worked with CI/CD pipelines." },
+    { name: "RoyalFloraHolland", year: "2020 - 2022", logo: "clients/royalfloraholland.jpeg", description: "As a software developer, I helped develop an event-driven logistics application. I implemented AWS infrastructure using AWS CDK in .NET." },
   ];
 
   const certifications = [
@@ -138,16 +140,22 @@ export default function Home() {
             <div className="experience-list">
               <div className="experience-item">
                 <img src={`${import.meta.env.BASE_URL}clients/ns.jpg`} alt="NS logo" width={24} height={24} />
-                <h3>NS</h3>
-                <span className="current">current</span>
+                <div className="experience-heading">
+                  <h3>NS</h3>
+                  <span className="current">current</span>
+                </div>
                 <span className="experience-year">2026 - now</span>
+                <p className="experience-description">As a platform engineer, I support development teams. I work with Azure DevOps, Azure Pipelines, SonarQube, Nexus and Terraform.</p>
               </div>
               {clients.map((client) => (
                 <div className="experience-item" key={client.name}>
                   <img src={`${import.meta.env.BASE_URL}${client.logo}`} alt={`${client.name} logo`} width={24} height={24} />
-                  <h3>{client.name}</h3>
-                  {client.year.includes("Present") && <span className="current">current</span>}
+                  <div className="experience-heading">
+                    <h3>{client.name}</h3>
+                    {client.year.includes("Present") && <span className="current">current</span>}
+                  </div>
                   <span className="experience-year">{client.year}</span>
+                  <p className="experience-description">{client.description}</p>
                 </div>
               ))}
             </div>

@@ -76,10 +76,12 @@ a:focus-visible, button:focus-visible {
 .content-section::after {
   position: absolute;
   bottom: 0;
-  left: 0;
+  left: 50%;
   width: 88%;
   height: 1px;
   background: var(--line);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  transform: translateX(-50%);
   content: "";
 }
 
@@ -219,6 +221,27 @@ a:focus-visible, button:focus-visible {
   color: var(--muted);
 }
 
+.section-reveal {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+}
+
+.section-reveal[data-open="true"] {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.section-reveal-content {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.section-reveal[data-open="true"] .section-reveal-content {
+  visibility: visible;
+  opacity: 1;
+}
+
 .section-toggle {
   display: inline-flex;
   min-height: 44px;
@@ -279,20 +302,32 @@ a:focus-visible, button:focus-visible {
   margin-bottom: 0;
 }
 
+.experience-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
 .experience-item {
-  display: flex;
   min-width: 0;
   min-height: 56px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 12px;
+}
+
+.experience-item + .experience-item {
+  border-top: 1px solid var(--line);
 }
 
 .experience-item img {
   display: block;
-  flex: none;
-  width: 32px;
-  height: 32px;
+  grid-row: 1 / span 3;
+  width: 44px;
+  height: 44px;
   padding: 4px;
   border-radius: 4px;
   background: #fff;
@@ -308,15 +343,32 @@ a:focus-visible, button:focus-visible {
 
 .experience-item h3 {
   min-width: 0;
+  font-size: 1.125rem;
   overflow-wrap: anywhere;
 }
 
+.experience-heading {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
 .experience-year {
-  margin-left: auto;
+  grid-column: 2;
   color: var(--muted);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   white-space: nowrap;
+}
+
+.experience-description {
+  grid-column: 2;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .current {
@@ -336,29 +388,23 @@ a:focus-visible, button:focus-visible {
 }
 
 .certification-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .certification-name {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
-  padding: 8px 0;
-}
-
-.certification-name::before {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  content: "";
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .tool-card {
@@ -391,8 +437,32 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .current::before {
+    animation: status-breathe 3s ease-in-out infinite;
+  }
+
+  .section-reveal {
+    transition: grid-template-rows 500ms ease-in-out;
+  }
+
+  .section-reveal-content {
+    transition: opacity 450ms ease-in-out;
+  }
+
   .theme-toggle-thumb {
     transition: transform 150ms ease;
+  }
+}
+
+@keyframes status-breathe {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
   }
 }
 
@@ -403,10 +473,6 @@ a:focus-visible, button:focus-visible {
 
   .hero {
     padding: 32px 0;
-  }
-
-  .certification-list {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -420,24 +486,8 @@ a:focus-visible, button:focus-visible {
     gap: 4px;
   }
 
-  .experience-item {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-  }
-
-  .experience-year {
-    margin-left: auto;
-  }
-
   .tool-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
-  }
-}
-
-@media (max-width: 360px) {
-  .experience-year {
-    flex-basis: 100%;
-    margin-left: 44px;
   }
 }
