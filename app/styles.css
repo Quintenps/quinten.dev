@@ -280,9 +280,9 @@ a:focus-visible, button:focus-visible {
 
 .site-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   margin-top: 8px;
   padding: 20px 0 0;
   color: var(--muted);
@@ -294,12 +294,14 @@ a:focus-visible, button:focus-visible {
 .deploy-pipeline {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   margin-top: 0;
   color: var(--muted);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-  line-height: 1.5;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -310,15 +312,15 @@ a:focus-visible, button:focus-visible {
 }
 
 .deploy-node {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border: 1px solid var(--accent);
   border-radius: 50%;
 }
 
 .deploy-connector {
   position: relative;
-  width: 12px;
+  width: 14px;
   height: 1px;
   background: var(--line);
 }
@@ -544,11 +546,6 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 520px) {
   .hero-heading {
     gap: 12px;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    gap: 4px;
   }
 
   .tool-card {

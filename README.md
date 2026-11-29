@@ -13,6 +13,8 @@ npm run dev
 
 Open the URL printed by Vite. The page is in `app/page.tsx` and its plain CSS is in `app/styles.css`. Fonts are bundled locally via Fontsource. The theme toggle follows the system preference by default and saves the selected preference locally.
 
+Opening a section updates the URL with a shareable anchor: `#about`, `#work`, `#certifications`, or `#tools`. Visiting one of these links opens the corresponding section.
+
 ## Build and deployment
 
 ```sh

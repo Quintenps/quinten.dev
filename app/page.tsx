@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle } from "./components/ThemeToggle";
 
 function SectionDetails({
@@ -12,12 +12,44 @@ function SectionDetails({
   summary: ReactNode;
   children: ReactNode;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const hash = `#${id}`;
+  const detailsId = `${id}-details`;
+  const [expanded, setExpanded] = useState(() => window.location.hash === hash);
+
+  useEffect(() => {
+    if (window.location.hash === hash) {
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    }
+
+    function handleHashChange(event: HashChangeEvent) {
+      const oldHash = new URL(event.oldURL).hash;
+      const newHash = new URL(event.newURL).hash;
+      if (newHash === hash) {
+        setExpanded(true);
+      } else if (oldHash === hash) {
+        setExpanded(false);
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, [hash, id]);
+
+  function toggleExpanded() {
+    const nextExpanded = !expanded;
+    setExpanded(nextExpanded);
+
+    if (nextExpanded && window.location.hash !== hash) {
+      window.history.pushState(null, "", hash);
+    } else if (!nextExpanded && window.location.hash === hash) {
+      window.history.pushState(null, "", window.location.pathname + window.location.search);
+    }
+  }
 
   return (
     <>
       {!expanded && <p className="section-summary">{summary}</p>}
-      <div id={id} className="section-reveal" data-open={expanded} aria-hidden={!expanded} inert={!expanded}>
+      <div id={detailsId} className="section-reveal" data-open={expanded} aria-hidden={!expanded} inert={!expanded}>
         <div className="section-reveal-content">
           {children}
         </div>
@@ -26,9 +58,9 @@ function SectionDetails({
         className="section-toggle"
         type="button"
         aria-expanded={expanded}
-        aria-controls={id}
+        aria-controls={detailsId}
         aria-label={`${expanded ? "Read less" : "Read more"} about ${title}`}
-        onClick={() => setExpanded(!expanded)}
+        onClick={toggleExpanded}
       >
         {expanded ? "Read less" : "Read more"}
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -103,7 +135,7 @@ export default function Home() {
             About
           </h2>
           <SectionDetails
-            id="about-details"
+            id="about"
             title="About"
             summary={<>Platform engineer and former software developer, focused on the <em>end-to-end</em> software lifecycle and helping teams deliver better software.</>}
           >
@@ -133,7 +165,7 @@ export default function Home() {
             Experience
           </h2>
           <SectionDetails
-            id="work-details"
+            id="work"
             title="Experience"
             summary={<>Currently at <strong>NS</strong> (2026 - now), with previous experience at ASML, OnlyOnce, BKR and RoyalFloraHolland.</>}
           >
@@ -171,7 +203,7 @@ export default function Home() {
             Certifications
           </h2>
           <SectionDetails
-            id="certifications-details"
+            id="certifications"
             title="Certifications"
             summary={<>Certified in Scrum, Microsoft Azure, AWS and GitHub.</>}
           >
@@ -194,7 +226,7 @@ export default function Home() {
             Tools &amp; Technologies
           </h2>
           <SectionDetails
-            id="tools-details"
+            id="tools"
             title="Tools & Technologies"
             summary={<>Cloud, infrastructure automation and development with AWS, Azure, Terraform, Kubernetes, Python and more.</>}
           >
