@@ -213,6 +213,13 @@ export default function Home() {
       </main>
       <footer className="site-footer">
         <span>Based in the Netherlands 🇳🇱</span>
+        <span className="deploy-pipeline" role="img" aria-label="From idea to build to ship">
+          <span className="deploy-stage" aria-hidden="true"><span className="deploy-node" />idea</span>
+          <span className="deploy-connector" aria-hidden="true" />
+          <span className="deploy-stage" aria-hidden="true"><span className="deploy-node" />build</span>
+          <span className="deploy-connector deploy-connector-delayed" aria-hidden="true" />
+          <span className="deploy-stage" aria-hidden="true"><span className="deploy-node" />ship</span>
+        </span>
       </footer>
     </div>
   );
