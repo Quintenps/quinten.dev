@@ -11,6 +11,7 @@
   --muted: #615a53;
   --line: #d3cbc0;
   --accent: #914735;
+  --emphasis-accent: var(--accent);
   --icon-accent: var(--accent);
 }
 
@@ -22,6 +23,7 @@
   --muted: #c4c4c2;
   --line: #56585a;
   --accent: #d6d3d1;
+  --emphasis-accent: #d9a489;
   --icon-accent: #c28e72;
 }
 
@@ -48,7 +50,7 @@ a {
 }
 
 em {
-  color: var(--accent);
+  color: var(--emphasis-accent);
   font-style: italic;
 }
 
