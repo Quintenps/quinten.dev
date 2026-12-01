@@ -280,8 +280,8 @@ a:focus-visible, button:focus-visible {
 
 .site-footer {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-top: 8px;
   padding: 20px 0 0;
@@ -546,6 +546,15 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 520px) {
   .hero-heading {
     gap: 12px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .deploy-pipeline {
+    align-self: flex-end;
   }
 
   .tool-card {
